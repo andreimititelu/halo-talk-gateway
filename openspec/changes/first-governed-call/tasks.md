@@ -8,13 +8,13 @@ Assumptions made where design.md left a question open. Change them here before s
 
 ## 1. Trial call and project setup
 
-- [ ] 1.1 Rename the project folder so it no longer says "spec" (for example `halotalk-gateway`), initialise version control in it, and commit the existing OpenSpec files; verify `git log` shows the commit and `openspec validate first-governed-call --strict` still passes
+- [x] 1.1 Rename the project folder so it no longer says "spec" (for example `halotalk-gateway`), initialise version control in it, and commit the existing OpenSpec files; verify `git log` shows the commit and `openspec validate first-governed-call --strict` still passes
 - [ ] 1.2 Place a trial outbound call through Telnyx and Pipecat to a test phone, with the agent speaking and hearing; record findings (audio stream behaviour, delay, answering-machine detection, result codes) in `docs/trial-call.md`
 - [ ] 1.3 Choose the first speech provider, requiring EU processing, from the trial results; record the choice and reason in design.md and remove it from Open Questions
-- [ ] 1.4 Create the Python project with two entry points, control and voice worker; verify both start and print their version
+- [x] 1.4 Create the Python project with two entry points, control and voice worker; verify both start and print their version
 - [ ] 1.5 Set up formatting, type checking, the test runner and CI; verify CI passes on a placeholder test
-- [ ] 1.6 Add database migrations and a local PostgreSQL container for development; verify a migration applies and rolls back cleanly
-- [ ] 1.7 Implement configuration loading from file and environment with secrets masked; verify a test that prints the loaded configuration shows no secret values
+- [x] 1.6 Add database migrations and a local PostgreSQL container for development; verify a migration applies and rolls back cleanly
+- [x] 1.7 Implement configuration loading from file and environment with secrets masked; verify a test that prints the loaded configuration shows no secret values
 
 ## 2. Audit log
 

@@ -1,0 +1,20 @@
+# PostgreSQL for local development and tests. Not for production:
+# the password is fixed and the data is not kept in a volume.
+#
+#   docker compose -f compose.dev.yaml up -d --wait
+#
+# Address: postgresql+psycopg://halotalk:halotalk@127.0.0.1:54320/halotalk
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: halotalk
+      POSTGRES_PASSWORD: halotalk
+      POSTGRES_DB: halotalk
+    ports:
+      - "127.0.0.1:54320:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U halotalk -d halotalk"]
+      interval: 2s
+      timeout: 2s
+      retries: 30

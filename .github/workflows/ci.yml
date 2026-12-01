@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: halotalk
+          POSTGRES_PASSWORD: halotalk
+          POSTGRES_DB: halotalk
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U halotalk -d halotalk"
+          --health-interval 2s
+          --health-timeout 2s
+          --health-retries 30
+    env:
+      HALOTALK_TEST_DATABASE_URL: postgresql+psycopg://halotalk:halotalk@127.0.0.1:5432/halotalk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run ruff format --check
+      - run: uv run ruff check
+      - run: uv run mypy
+      - run: uv run pytest
